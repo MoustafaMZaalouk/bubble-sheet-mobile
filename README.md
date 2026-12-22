@@ -1,28 +1,30 @@
-# تصحيح البابل شيت بالموبايل
+# Mobile bubble-sheet grader
 
-**[جرّبه من المتصفح: moustafamzaalouk.github.io/bubble-sheet-mobile](https://moustafamzaalouk.github.io/bubble-sheet-mobile/)**
+**[Open the app: moustafamzaalouk.github.io/bubble-sheet-mobile](https://moustafamzaalouk.github.io/bubble-sheet-mobile/)**
 
-نسخة تجريبية للمدرسين. اطبع نموذج الـ٢٠ سؤال من الصفحة، صوّر ورقة واحدة بكل علامات الأركان، راجع كل الإجابات، واحفظ الدرجة CSV. القراءة بتحصل داخل المتصفح، بدون تسجيل وبدون رفع الصورة. جرّب بورق من غير أسماء طلاب، وما تعتمدش على نتيجة من غير مراجعة.
+A trial tool for teachers who grade on paper. Print the 20-question answer sheet, photograph one sheet with all four corner markers visible, review every answer, and export the score as CSV. The image is read inside the browser: no account, no upload, no server. Use sheets without student names, and never rely on a score you have not reviewed.
 
-![الصفحة الرئيسية للتطبيق](docs/screenshots/home.png)
+![The app landing page](docs/screenshots/home.png)
 
-## إيه اللي بيعمله
+## What it does
 
-- **نموذج جاهز للطباعة:** ورقة A4 فيها ٢٠ سؤال، كل سؤال أربع دوائر (A–D)، وأربع علامات أركان سوداء. الـPDF متولّد داخل الصفحة، مفيش ملف خارجي.
-- **قراءة على الجهاز:** تختار صورة أو تفتح الكاميرا، والصورة بتتحلل في المتصفح. مفيش سيرفر ولا رفع ولا تخزين.
-- **تصحيح الميل:** بيلاقي علامات الأركان الأربعة، بيعدّل المنظور، وبيقارن منطقة التظليل بالورق حواليها — مش مجرد عتبة سطوع ثابتة.
-- **مراجعة إجبارية:** كل سؤال بيتعرض بحالته (اتقرت / أكثر من علامة / مش واضح تظليل)، والأسئلة المشكوك فيها بتتعلّم بالبرتقالي ولازم تختار لها إجابة. الدرجة مش بتظهر غير بعد ما تأكدت إنك راجعت.
-- **مفتاح إجابة وCSV:** تكتب مفتاح الإجابة (٢٠ حرف من A لـ D)، والتطبيق يحسب الدرجة، وتنزّل النتيجة CSV.
+- **Printable sheet:** an A4 page with 20 questions, four bubbles each (A-D) and four black corner markers. The PDF is generated in the page itself; there is no external file.
+- **On-device reading:** pick a photo or open the camera, and the image is analysed in the browser. Nothing is uploaded or stored.
+- **Perspective correction:** it finds the four corner markers, corrects the perspective, and compares each mark against the paper around it rather than against a fixed brightness threshold.
+- **Mandatory review:** every question shows its status (read, more than one mark, unclear shading). Anything doubtful is highlighted and must be answered by hand. The score is withheld until the review is confirmed.
+- **Answer key and CSV:** type a 20-letter key (A-D), the app scores the sheet, and you download the result as CSV.
 
-![الورقة بعد التصحيح: أخضر للإجابة المقترحة، وبرتقالي للأسئلة اللي محتاجة مراجعة](docs/screenshots/detection.png)
+![A sheet after reading: green is the suggested answer, orange needs review](docs/screenshots/detection.png)
 
-![جدول المراجعة: حالة كل سؤال وتعديل الإجابة](docs/screenshots/review.png)
+![The review table: status per question and a correction dropdown](docs/screenshots/review.png)
+
+The screenshots show the app in Arabic, which is the language of the teachers it is built for. The interface is Arabic by design; this README is in English.
 
 ## How it works
 
-GitHub Pages serves a standalone HTML app with the A4 template, sample photo, app code and the MIT-licensed js-aruco2 detector embedded. The app detects four registration markers, corrects the perspective, compares the mark area to surrounding paper, allows corrections to all 20 questions, and shows a score only after manual review. No backend, analytics, storage, or accounts. To run locally, open `index.html` through a local static web server.
+GitHub Pages serves a standalone HTML app with the A4 template, a sample photo, the app code and the MIT-licensed js-aruco2 marker detector embedded. The app detects the four registration markers, corrects the perspective, compares the ink inside each bubble with the local paper around it, allows corrections to all 20 questions, and shows a score only after manual review. No backend, analytics, storage or accounts.
 
-Detection is a contrast comparison, not a trained model: for each bubble the app compares the ink inside the circle against the local paper around it, then flags anything that is ambiguous, doubled, or erased. That is why review is mandatory rather than optional.
+Detection is a contrast comparison, not a trained model. Anything ambiguous, doubled or erased is flagged rather than guessed, which is why the review step is required rather than optional.
 
 ## Trial checks
 
@@ -33,30 +35,32 @@ Detection is a contrast comparison, not a trained model: for each bubble the app
 | Refused the image and asked for a retake | 8 |
 | Any mismatched unflagged answer | 0 |
 
-The 38 accepted images had 600 unflagged and 160 flagged answers in total. The artificial set included perspective, a cropped marker, shadow, crease and curl, motion blur, compression, low resolution, a desktop background, marks drawn outside circles, different ink strengths, erasures and double marks. Marked blanks are also flagged because a blank can be a weak mark. Very blurred, very small or cropped images can be rejected. Curl can trigger widespread flags; flatten the sheet before shooting. Four real camera image files from the MIT-licensed [OMRChecker sample repository](https://github.com/Udayraj123/OMRChecker/) used other layouts and were correctly rejected as unsupported. They were not republished. These are test cases, not a real-world accuracy estimate or a field trial. One template only.
+The 38 accepted images had 600 unflagged and 160 flagged answers in total. The artificial set included perspective, a cropped marker, shadow, crease and curl, motion blur, compression, low resolution, a desktop background, marks drawn outside circles, different ink strengths, erasures and double marks. Marked blanks are also flagged, because a blank can be a weak mark. Very blurred, very small or cropped images can be rejected. Curl can trigger widespread flags; flatten the sheet before shooting.
 
-A live-classroom trial on anonymous sheets is still needed. Keep the manual review step in use even if a sheet has no flags.
+Four real camera images from the MIT-licensed [OMRChecker sample repository](https://github.com/Udayraj123/OMRChecker/) used other layouts and were correctly rejected as unsupported. They are not republished here.
 
-## الحدود المعروفة
+These are synthetic test cases of one template, not a real-world accuracy estimate and not a field trial. A live-classroom trial on anonymous sheets is still needed, and the manual review step should stay in use even when a sheet raises no flags.
 
-- نموذج واحد بس، ٢٠ سؤال و٤ اختيارات. مفيش دعم لنماذج تانية أو أرقام جلوس أو باركود.
-- ورقة واحدة في المرة، وصورة واحدة لكل ورقة.
-- لازم علامات الأركان الأربعة تكون كاملة وواضحة في الصورة.
-- الصور الضبابية جدًا أو الصغيرة أو المقطوعة بتترفض وبتطلب إعادة تصوير.
-- مفيش تجربة ميدانية على ورق طلاب حقيقي لحد الآن؛ الأرقام فوق من صور اختبار اصطناعية بنفس النموذج.
-- مفيش حفظ للنتائج على السيرفر: كل حاجة بتخلص مع الصفحة، والـCSV هو نسختك الوحيدة.
+## Known limits
 
-## التشغيل محليًا
+- One template only: 20 questions, four options. No other layouts, no student numbers, no barcodes.
+- One sheet at a time, one photo per sheet.
+- All four corner markers must be complete and visible in the photo.
+- Very blurred, very small or cropped photos are refused with a retake request.
+- No classroom trial on real student sheets yet; the numbers above come from synthetic images of this template.
+- Nothing is saved on a server. Everything ends with the page, so the CSV is your only copy.
+
+## Run it locally
 
 ```bash
 python3 -m http.server 8000
-# افتح http://localhost:8000
+# open http://localhost:8000
 ```
 
-الملف الوحيد المطلوب هو `index.html`. الكاميرا في المتصفح محتاجة HTTPS أو localhost.
+`index.html` is the only file the app needs. The browser camera requires HTTPS or localhost.
 
-## الترخيص
+## Licence
 
-كود التطبيق والنموذج: MIT — راجع [LICENSE](LICENSE).
+Application code and template: MIT, see [LICENSE](LICENSE).
 
-كاشف علامات الأركان [js-aruco2](https://github.com/doubletranslate/js-aruco2) مضمّن داخل الصفحة ومرخّص MIT، وحقوقه محفوظة لأصحابه.
+The [js-aruco2](https://github.com/doubletranslate/js-aruco2) marker detector is embedded in the page and is MIT-licensed; its copyright stays with its authors.
